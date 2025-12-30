@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Thesis List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='thesis_list.css') }}">
+</head>
+
+<body>
+  <div class="body">
+
+    <div class="top">
+      <a href="/add">Add New Thesis</a>
+      <span class="separator">|</span>
+      <a href="/search">Search</a>
+    </div>
+
+    <div class="title">
+      <h2 class="page_title">Thesis List</h2>
+    </div>
+
+    <div class="table">
+      <table class="thesis_table">
+        <thead class="thesis_header">
+          <tr>
+            <th>No</th>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Author</th>
+            <th>University</th>
+            <th>Language</th>
+          </tr>
+        </thead>
+
+        <tbody class="thesis_body">
+          {% for t in theses %}
+          <tr>
+            <td>{{ t.T_NO }}</td>
+            <td><a href="/thesis/{{ t.T_NO }}">{{ t.T_TITLE }}</a></td>
+            <td>{{ t.T_YEAR }}</td>
+            <td>{{ authors.get(t.AUTHOR_ID, t.AUTHOR_ID) }}</td>
+            <td>{{ unis.get(t.UNI_ID, t.UNI_ID) }}</td>
+            <td>{{ langs.get(t.LANG_ID, t.LANG_ID) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>
+
+
+ <!-- <p>
+  <a href="/add">Add New Thesis</a> |
+  <a href="/search">Search</a>
+</p>
+
+  <h2>Thesis List</h2>
+
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+      <th>No</th>
+      <th>Title</th>
+      <th>Year</th>
+      <th>Author</th>
+      <th>University</th>
+      <th>Language</th>
+    </tr>
+    {% for t in theses %}
+    <tr>
+      <td>{{ t.T_NO }}</td>
+      <td><a href="/thesis/{{ t.T_NO }}">{{ t.T_TITLE }}</a></td>
+      <td>{{ t.T_YEAR }}</td>
+      <td>{{ authors.get(t.AUTHOR_ID, t.AUTHOR_ID) }}</td>
+      <td>{{ unis.get(t.UNI_ID, t.UNI_ID) }}</td>
+      <td>{{ langs.get(t.LANG_ID, t.LANG_ID) }}</td>
+    </tr>
+    {% endfor %}
+  </table>-->

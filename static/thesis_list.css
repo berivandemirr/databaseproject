@@ -1,0 +1,86 @@
+{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  background: #fff5f5;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.body{
+  width: 100%;
+  padding: 20px;
+}
+
+.top{
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.top a{
+  text-decoration: none;
+  color: #333;
+  background: #f2dede;
+  border: 1px solid #e5caca;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.top a:hover{
+  background: #ecd2d2;
+}
+
+.separator{
+  color: #777;
+}
+
+.title{
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.page_title{
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.thesis_table{
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+.thesis_header th{
+  background: #f2dede;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+}
+
+.thesis_body td{
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.thesis_body tr:hover{
+  background: #faf0f0;
+}
+
+.thesis_body a{
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.thesis_body a:hover{
+  text-decoration: underline;
+}

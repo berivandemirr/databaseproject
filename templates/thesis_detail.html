@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Thesis Detail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='thesis_list.css') }}">
+</head>
+<body>
+  <p>
+    <a href="/thesis">← Back to list</a> |
+    <a href="/search">Search</a>
+  </p>
+
+  <h2>{{ t.T_TITLE }}</h2>
+
+  <ul>
+    <li><b>No:</b> {{ t.T_NO }}</li>
+    <li><b>Year:</b> {{ t.T_YEAR }}</li>
+    <li><b>Type:</b> {{ t.T_TYPE }}</li>
+    <li><b>Pages:</b> {{ t.T_PAGE }}</li>
+    <li><b>Submission Date:</b> {{ t.T_SUBDATE }}</li>
+    <li><b>Author:</b> {{ author.AUTHOR_NAME if author else t.AUTHOR_ID }}</li>
+    <li><b>University:</b> {{ uni.UNI_NAME if uni else t.UNI_ID }}</li>
+    <li><b>Language:</b> {{ lang.LANG_TYPE if lang else t.LANG_ID }}</li>
+  </ul>
+
+  <h3>Abstract</h3>
+  <p>{{ t.T_ABSTRACT }}</p>
+</body>
+</html>

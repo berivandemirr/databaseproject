@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Add Thesis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='thesis_list.css') }}">
+</head>
+<body>
+  <p><a href="/thesis">Back to list</a></p>
+
+  <h2>Add New Thesis</h2>
+
+  <form method="post">
+    <p>No: <input name="T_NO" required></p>
+    <p>Title: <input name="T_TITLE" required></p>
+    <p>Abstract:<br>
+      <textarea name="T_ABSTRACT" rows="4" cols="50" required></textarea>
+    </p>
+    <p>Year: <input name="T_YEAR" required></p>
+    <p>Submission Date: <input name="T_SUBDATE" type="date" required></p>
+    <p>Type: <input name="T_TYPE" required></p>
+    <p>Pages: <input name="T_PAGE" required></p>
+
+    <p>Author:
+      <select name="AUTHOR_ID">
+        {% for a in authors %}
+          <option value="{{ a.AUTHOR_ID }}">{{ a.AUTHOR_NAME }}</option>
+        {% endfor %}
+      </select>
+    </p>
+
+    <p>University:
+      <select name="UNI_ID">
+        {% for u in unis %}
+          <option value="{{ u.UNI_ID }}">{{ u.UNI_NAME }}</option>
+        {% endfor %}
+      </select>
+    </p>
+<p>Institute:
+  <select name="T_INS" required>
+    {% for ins in institutes %}
+      <option value="{{ ins.INS_ID }}">{{ ins.INS_NAME }}</option>
+    {% endfor %}
+  </select>
+</p>
+
+    <p>Language:
+      <select name="LANG_ID">
+        {% for l in langs %}
+          <option value="{{ l.LANG_ID }}">{{ l.LANG_TYPE }}</option>
+        {% endfor %}
+      </select>
+    </p>
+
+    <button type="submit">Add</button>
+  </form>
+</body>
+</html>

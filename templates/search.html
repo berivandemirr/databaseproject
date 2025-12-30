@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='thesis_list.css') }}">
+</head>
+<body>
+  <p>
+    <a href="/thesis">List</a>
+  </p>
+
+  <h2>Thesis Search</h2>
+
+  <form method="get" action="/search">
+    <label>Year:</label>
+    <input type="text" name="year" value="{{ year }}" />
+
+    <label>University:</label>
+    <select name="uni_id">
+      <option value="">(Any)</option>
+      {% for u in unis %}
+        <option value="{{ u.UNI_ID }}" {% if uni_id|int == u.UNI_ID %}selected{% endif %}>
+          {{ u.UNI_NAME }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label>Language:</label>
+    <select name="lang_id">
+      <option value="">(Any)</option>
+      {% for l in langs %}
+        <option value="{{ l.LANG_ID }}" {% if lang_id|int == l.LANG_ID %}selected{% endif %}>
+          {{ l.LANG_TYPE }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label>Keyword:</label>
+    <input type="text" name="q" value="{{ q }}" />
+
+    <button type="submit">Search</button>
+    <a href="/search">Clear</a>
+  </form>
+
+  <h3>Results ({{ results|length }})</h3>
+
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+      <th>No</th>
+      <th>Title</th>
+      <th>Year</th>
+      <th>Author</th>
+    </tr>
+    {% for t in results %}
+    <tr>
+      <td>{{ t.T_NO }}</td>
+      <td><a href="/thesis/{{ t.T_NO }}">{{ t.T_TITLE }}</a></td>
+      <td>{{ t.T_YEAR }}</td>
+      <td>{{ authors.get(t.AUTHOR_ID, t.AUTHOR_ID) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
